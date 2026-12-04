@@ -1,0 +1,101 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Gliker:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Neue Montreal', Arial, sans-serif;
+    background-color: #f8f3ea;
+    color: #333;
+}
+
+
+header {
+    background-color: #3e7252;
+    color: white;
+    padding: 35px 50px;
+}
+
+header h1 {
+    margin: 0;
+    font-family: 'Gliker', Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+h2 {
+    color: #3e7252;
+    font-family: 'Gliker', Arial, sans-serif;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #3e7252;
+    color: white;
+}
+
+th {
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e8e2d8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f8f3ea;
+}
+
+
+#errorMessage {
+    color: #3e7252;
+    margin-top: 20px;
+}
+
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 20px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 500px;
+    }
+}

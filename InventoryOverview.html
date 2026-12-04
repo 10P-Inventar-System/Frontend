@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaroversigt</title>
+    <link rel="stylesheet" href="/InventoryOverview.css">
+</head>
+<body>
+
+<header>
+    <h1>Inventaroversigt</h1>
+</header>
+
+<main class="container">
+    <h2>Alle varer</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Varenavn</th>
+            <th>Beskrivelse</th>
+            <th>Antal</th>
+        </tr>
+        </thead>
+
+        <tbody id="productTable">
+        <tr>
+            <td colspan="3">Indlæser varer...</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p id="errorMessage"></p>
+</main>
+
+<script src="/InventoryOverview.js"></script>
+</body>
+</html>
