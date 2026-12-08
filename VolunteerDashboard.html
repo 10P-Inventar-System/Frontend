@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard</title>
+    <link rel="stylesheet" href="/VolunteerDashboard.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <div class="header-content">
+       <img src ="/images/10P - logo.png"
+            alt="10P logo"
+            class="logo">
+
+        <div class="header-title">
+            <h1>Frivillige</h1>
+            <p>Oversigt over inventar og lager</p>
+        </div>
+    </div>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="summary">
+        <div class="summary-card">
+            <h2 id="goodCount">0</h2>
+            <p>God beholdning</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="lowCount">0</h2>
+            <p>Lav beholdning</p>
+        </div>
+
+        <div class="summary-card">
+            <h2 id="criticalCount">0</h2>
+            <p>Kritisk beholdning</p>
+        </div>
+    </section>
+
+    <section id="categoryContainer" class="category-grid">
+    </section>
+
+</main>
+
+<script src="/VolunteerDashboard.js"></script>
+</body>
+</html>
