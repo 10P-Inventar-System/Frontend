@@ -6,7 +6,7 @@ export const StockStatus = {
     RED: "Critical",
 };
 
-const OrderStatus = {
+export const OrderStatus = {
     PENDING: "Pending",
     DELIVERED: "Delivered",
 };

@@ -1,50 +1,35 @@
-import {productsList, StockStatus} from "./db.js";
+import {productsList, OrderStatus, StockStatus} from "./db.js";
 
-const inventorySelector = document.querySelector("#inventory");
+const orderedList = document.getElementById("orderedList");
+const lowList = document.getElementById("lowList");
+const criticalList = document.getElementById("criticalList");
 
 function renderProducts(products) {
-    for (const [key, value] of Object.entries(StockStatus)) {
-        if (value === StockStatus.GREEN) continue;
+    const pendingProducts = products.filter(
+        product => product.OrderStatus === OrderStatus.PENDING);
+    const deliveredProducts = products.filter(
+        product => product.OrderStatus === OrderStatus.DELIVERED);
 
-        const container = createContainer(key, value);
-        const productsForStatus = products.filter(
-            product => product.StockStatus === value);
+    renderList(orderedList, pendingProducts);
 
-        container.appendChild(createProductList(productsForStatus));
-        inventorySelector.appendChild(container);
-    }
+    const yellowProducts = deliveredProducts.filter(
+        product => product.StockStatus === StockStatus.YELLOW);
+    const redProducts = deliveredProducts.filter(
+        product => product.StockStatus === StockStatus.RED);
+
+    renderList(lowList, yellowProducts);
+    renderList(criticalList, redProducts);
 }
 
-function createContainer(color, msg) {
-    const div = document.createElement("div");
-    div.className = color;
-    div.id = color;
-
-    const heading = document.createElement("h2");
-    heading.textContent = msg;
-    div.appendChild(heading);
-
-    return div;
-}
-
-function createProductList(products) {
-    const orderedList = document.createElement("ol");
-
+function renderList(list, products) {
     for (const product of products) {
-        orderedList.appendChild(createProductListItem(product));
+        list.appendChild(createProductListItem(product));
     }
-
-    return orderedList;
 }
 
 function createProductListItem(product) {
     const item = document.createElement("li");
-
-    item.textContent = `
-        Name: ${product.Name}
-        Order Status: ${product.OrderStatus}
-        Stock Status: ${product.StockStatus}
-    `;
+    item.textContent = product.Name;
 
     return item;
 }

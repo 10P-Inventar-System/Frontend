@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestillings Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link rel="preconnect" href="https://font-public.canva.com" crossorigin>
+    <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/pp-neue-montreal" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/lazy-dog" rel="stylesheet">
+
+    <link rel="stylesheet" href="bestilling.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <div class="header-content">
+        <img src ="images/10P - logo.png"
+             alt="10P logo"
+             class="logo">
+
+        <div class="header-title">
+            <h1>Bestillings ansvarlig</h1>
+            <p>Oversigt over inventar og lager</p>
+        </div>
+    </div>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="status-columns">
+        <div class="status-column low">
+            <h2>Lav beholdning</h2>
+            <ol id="lowList" class="product-list"></ol>
+        </div>
+
+        <div class="status-column critical">
+            <h2>Kritisk beholdning</h2>
+            <ol id="criticalList" class="product-list"></ol>
+        </div>
+
+        <div class="status-column ordered">
+            <h2>Bestilt</h2>
+            <ol id="orderedList" class="product-list"></ol>
+        </div>
+    </section>
+
+    <section id="categoryContainer" class="category-grid">
+    </section>
+
+</main>
+
+<script type="module" src="bestilling.js"></script>
+</body>
+</html>
