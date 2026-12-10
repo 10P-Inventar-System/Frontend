@@ -36,6 +36,25 @@ const categories = {
 
 };
 
+function updateStockCounts(products) {
+
+    const goodCount = products.filter(product =>
+        product.StockStatus === StockStatus.GREEN
+    ).length;
+
+    const lowCount = products.filter(product =>
+        product.StockStatus === StockStatus.YELLOW
+    ).length;
+
+    const criticalCount = products.filter(product =>
+        product.StockStatus === StockStatus.RED
+    ).length;
+
+    document.getElementById("goodCount").textContent = goodCount;
+    document.getElementById("lowCount").textContent = lowCount;
+    document.getElementById("criticalCount").textContent = criticalCount;
+}
+
 async function loadDashboard() {
     try {
         const response = await fetch(API_URL);
@@ -117,6 +136,8 @@ function displayCategories(products) {
                         .forEach(dot => dot.classList.remove("selected"));
 
                     button.classList.add("selected");
+
+                    updateStockCounts(products);
                 });
 
                 statusControl.appendChild(button);
@@ -132,3 +153,4 @@ function displayCategories(products) {
 }
 
 displayCategories(productsList);
+updateStockCounts(productsList);
