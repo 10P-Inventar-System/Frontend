@@ -1,37 +1,86 @@
-import {productsList, OrderStatus, StockStatus} from "./db.js";
+import {getProducts, saveProduct} from "./api.js";
+import {OrderStatus, StockStatus} from "./db.js";
 
 const orderedList = document.getElementById("orderedList");
 const lowList = document.getElementById("lowList");
 const criticalList = document.getElementById("criticalList");
 
 function renderProducts(products) {
-    const pendingProducts = products.filter(
-        product => product.OrderStatus === OrderStatus.PENDING);
-    const deliveredProducts = products.filter(
-        product => product.OrderStatus === OrderStatus.DELIVERED);
+    const delivered = products.filter(product =>
+        product.orderStatus === OrderStatus.DELIVERED);
 
-    renderList(orderedList, pendingProducts);
+    renderList(orderedList, products.filter(product =>
+        product.orderStatus === OrderStatus.PENDING));
 
-    const yellowProducts = deliveredProducts.filter(
-        product => product.StockStatus === StockStatus.YELLOW);
-    const redProducts = deliveredProducts.filter(
-        product => product.StockStatus === StockStatus.RED);
+    renderList(lowList, delivered.filter(product =>
+        product.stockStatus === StockStatus.YELLOW));
 
-    renderList(lowList, yellowProducts);
-    renderList(criticalList, redProducts);
+    renderList(criticalList, delivered.filter(product =>
+        product.stockStatus === StockStatus.RED));
 }
 
-function renderList(list, products) {
-    for (const product of products) {
-        list.appendChild(createProductListItem(product));
-    }
+function renderList(list, items) {
+    list.replaceChildren(...items.map(createProductListItem));
 }
 
 function createProductListItem(product) {
     const item = document.createElement("li");
-    item.textContent = product.Name;
+
+    const name = document.createElement("span");
+    name.className = "product-name";
+    name.textContent = product.name;
+
+    const statusControl = document.createElement("div");
+    statusControl.className = "status-control";
+
+    statusControl.append(
+        createStatusButton(product, "yellow", StockStatus.YELLOW),
+        createStatusButton(product, "red", StockStatus.RED)
+    );
+
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+    actions.append(statusControl);
+
+    if (product.orderStatus === OrderStatus.DELIVERED) {
+        actions.append(createOrderButton(product));
+    }
+
+    item.append(name, actions);
 
     return item;
 }
 
-renderProducts(productsList);
+function createStatusButton(product, color, status) {
+    const button = document.createElement("button");
+    button.className = "status-dot " + color;
+    button.type = "button";
+    button.title = status;
+    button.setAttribute("aria-label", status);
+    button.classList.toggle("selected", product.stockStatus === status);
+
+    button.addEventListener("click", async () => {
+        product.stockStatus = status;
+        await saveProduct(product);
+        renderProducts(await getProducts());
+    });
+
+    return button;
+}
+
+function createOrderButton(product) {
+    const button = document.createElement("button");
+    button.className = "order-button";
+    button.type = "button";
+    button.textContent = "Bestil";
+
+    button.addEventListener("click", async () => {
+        product.orderStatus = OrderStatus.PENDING;
+        await saveProduct(product);
+        renderProducts(await getProducts());
+    });
+
+    return button;
+}
+
+getProducts().then(renderProducts);

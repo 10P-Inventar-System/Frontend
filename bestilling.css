@@ -195,7 +195,11 @@ button:focus-visible {
 }
 
 .product-list li {
-    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 18px;
     min-height: 56px;
     font-size: 1.05rem;
     font-weight: 500;
@@ -317,8 +321,72 @@ button:focus-visible {
 }
 
 .product-name {
+    min-width: 0;
     font-size: 1.05rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.status-control {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 13px;
+    background-color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.status-dot {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--taupe);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.status-dot:hover {
+    transform: scale(1.2);
+}
+
+.status-dot.yellow.selected {
+    background-color: #e9b400;
+}
+
+.status-dot.red.selected {
+    background-color: #dc3030;
+}
+
+.product-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+}
+
+.order-button {
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background-color: var(--cream);
+    color: var(--green);
+    font-family: var(--font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.order-button:hover {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
 }
 
 @media (max-width: 1050px) {
