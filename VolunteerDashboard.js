@@ -1,13 +1,39 @@
+import { productsList, StockStatus } from "./db.js";
 
 const API_URL = "/api/products";
 
 const categoryContainer = document.getElementById("categoryContainer");
 
 const categories = {
-    "Kaffe": [""],
-    "Mejeriprodukter": [""],
-    "Sirupper": [""],
-    "Emballage": [""]
+    "Bønner": [
+        "espresso bønner",
+        "filter bønner"
+    ],
+
+    "Mejeriprodukter": [
+        "sødmælk",
+        "havremælk",
+    ],
+
+    "Sirupper": [
+        "vanilje sirup",
+        "karamel sirup"
+    ],
+
+    "Emballage": [
+        "små kopper",
+        "mellem kopper",
+        "store kopper",
+        "plastik kopper",
+        "store åg",
+        "mellem låg",
+        "plastik låg"],
+
+    "Tørvarer": [
+        "rørsukker",
+        "røre pinde",
+        "sugerør"]
+
 };
 
 async function loadDashboard() {
@@ -30,6 +56,7 @@ async function loadDashboard() {
     }
 }
 
+
 function displayCategories(products) {
     categoryContainer.innerHTML = "";
 
@@ -37,7 +64,7 @@ function displayCategories(products) {
 
         const categoryProducts = products.filter(product =>
             keywords.some(keyword =>
-                product.name.toLowerCase().includes(keyword)
+                product.Name.toLowerCase().includes(keyword)
             )
         );
 
@@ -53,7 +80,6 @@ function displayCategories(products) {
             const emptyMessage = document.createElement("p");
             emptyMessage.textContent = "Ingen varer i kategorien.";
             emptyMessage.style.padding = "15px";
-
             card.appendChild(emptyMessage);
         }
 
@@ -63,9 +89,41 @@ function displayCategories(products) {
 
             const name = document.createElement("span");
             name.className = "product-name";
-            name.textContent = product.name;
+            name.textContent = product.Name;
+
+            const statusControl = document.createElement("div");
+            statusControl.className = "status-control";
+
+            const statusOptions = [
+                { value: StockStatus.GREEN, color: "green" },
+                { value: StockStatus.YELLOW, color: "yellow" },
+                { value: StockStatus.RED, color: "red" }
+            ];
+
+            statusOptions.forEach(status => {
+                const button = document.createElement("button");
+                button.className = "status-dot " + status.color;
+                button.type = "button";
+                button.setAttribute("aria-label", status.color);
+
+                if (product.StockStatus === status.value) {
+                    button.classList.add("selected");
+                }
+
+                button.addEventListener("click", () => {
+                    product.StockStatus = status.value;
+
+                    statusControl.querySelectorAll(".status-dot")
+                        .forEach(dot => dot.classList.remove("selected"));
+
+                    button.classList.add("selected");
+                });
+
+                statusControl.appendChild(button);
+            });
 
             row.appendChild(name);
+            row.appendChild(statusControl);
             card.appendChild(row);
         });
 
@@ -73,4 +131,4 @@ function displayCategories(products) {
     });
 }
 
-loadDashboard();
+displayCategories(productsList);
