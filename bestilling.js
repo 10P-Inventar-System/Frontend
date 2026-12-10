@@ -43,7 +43,9 @@ function createProductListItem(product) {
     actions.append(statusControl);
 
     if (product.orderStatus === OrderStatus.DELIVERED) {
-        actions.append(createOrderButton(product));
+        actions.append(createOrderButton(product, OrderStatus.PENDING, "Bestil"));
+    } else {
+        actions.append(createOrderButton(product, OrderStatus.DELIVERED, "Fortryd"));
     }
 
     item.append(name, actions);
@@ -68,14 +70,14 @@ function createStatusButton(product, color, status) {
     return button;
 }
 
-function createOrderButton(product) {
+function createOrderButton(product, orderStatus, label) {
     const button = document.createElement("button");
     button.className = "order-button";
     button.type = "button";
-    button.textContent = "Bestil";
+    button.textContent = label;
 
     button.addEventListener("click", async () => {
-        product.orderStatus = OrderStatus.PENDING;
+        product.orderStatus = orderStatus;
         await saveProduct(product);
         renderProducts(await getProducts());
     });
