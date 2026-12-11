@@ -30,22 +30,26 @@ function createProductListItem(product) {
     name.className = "product-name";
     name.textContent = product.name;
 
-    const statusControl = document.createElement("div");
-    statusControl.className = "status-control";
-
-    statusControl.append(
-        createStatusButton(product, "yellow", StockStatus.YELLOW),
-        createStatusButton(product, "red", StockStatus.RED)
-    );
-
     const actions = document.createElement("div");
     actions.className = "product-actions";
-    actions.append(statusControl);
 
     if (product.orderStatus === OrderStatus.DELIVERED) {
-        actions.append(createOrderButton(product, OrderStatus.PENDING, "Bestil"));
+        const statusControl = document.createElement("div");
+        statusControl.className = "status-control";
+
+        statusControl.append(
+            createStatusButton(product, "yellow", StockStatus.YELLOW),
+            createStatusButton(product, "red", StockStatus.RED)
+        );
+
+        actions.append(
+            statusControl,
+            createOrderButton(product, OrderStatus.PENDING, "Bestil")
+        );
     } else {
-        actions.append(createOrderButton(product, OrderStatus.DELIVERED, "Fortryd"));
+        actions.append(
+            createOrderButton(product, OrderStatus.DELIVERED, "Fortryd")
+        );
     }
 
     item.append(name, actions);
