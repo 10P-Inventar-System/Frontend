@@ -1,4 +1,4 @@
-import { productsList, StockStatus } from "./db.js";
+import {OrderStatus, productsList, StockStatus} from "./db.js";
 
 const API_URL = "/api/products";
 
@@ -109,6 +109,22 @@ function displayCategories(products) {
             const name = document.createElement("span");
             name.className = "product-name";
             name.textContent = product.name;
+
+            if (product.orderStatus === OrderStatus.PENDING) {
+                const receivedButton = document.createElement("button");
+                receivedButton.className = "guide-button";
+                receivedButton.type = "button";
+                receivedButton.textContent = "Modtaget";
+
+                receivedButton.addEventListener("click", () => {
+                    product.orderStatus = OrderStatus.DELIVERED;
+                    displayCategories(products);
+                });
+
+                row.append(name, receivedButton);
+                card.appendChild(row);
+                return;
+            }
 
             const statusControl = document.createElement("div");
             statusControl.className = "status-control";

@@ -88,6 +88,7 @@ body {
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+    cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -216,6 +217,13 @@ body {
 
 .product-row:last-child {
     border-bottom: none;
+}
+
+.product-row .guide-button {
+    padding: 9px 13px;
+    font-family: var(--font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .product-name {
