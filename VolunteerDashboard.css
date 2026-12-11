@@ -1,11 +1,33 @@
 
+@font-face {
+    font-family: "Gliker";
+    src: url("https://font-public.canva.com/YAFdJlXyCuc/0/Gliker-Regular.d32f3c7803369ec44ea50112d.7ee0cd85b3bb8589f0a950c23728daa2.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gliker";
+    src: url("https://static.wixstatic.com/ufonts/1c3e43_d7fce2a1bfbd4cc8a8ba7aeba0f2940c/woff2/file.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --font-display: "Gliker", "PP Neue Montreal", Arial, sans-serif;
+    --font-body: "PP Neue Montreal", "Neue Montreal", Arial, sans-serif;
+    --font-accent: "Lazy Dog", "PP Neue Montreal", cursive;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: "PP Neue Montreal", Arial, sans-serif;
+    font-family: var(--font-body), sans-serif;
     background-color: #f8f3ea;
     color: #333;
     font-size: 17px;
@@ -15,7 +37,7 @@ body {
     width: 100%;
     background-color: #ffffff;
     padding: 22px 30px;
-    border-bottom: 1px solid #e5e1d9;
+    border-bottom: 1px solid #c6bdb0;
 }
 
 .header-content {
@@ -39,14 +61,18 @@ body {
 .header-title h1 {
     margin: 0;
     color: #3e7252;
+    font-family: var(--font-display), sans-serif;
     font-size: 38px;
     font-weight: 700;
+    line-height: 1.1;
 }
 
 .header-title p {
     margin: 5px 0 0;
-    color: #777;
-    font-size: 18px;
+    color: #3e7252;
+    font-family: var(--font-accent), cursive;
+    font-size: 1.5rem;
+    line-height: 1.2;
 }
 
 .guide-container {
@@ -88,7 +114,9 @@ body {
     align-items: center;
     justify-content: center;
     margin: 0;
+    font-family: var(--font-body), sans-serif;
     font-size: 20px;
+    font-weight: 500;
     color: #333333;
 }
 
@@ -100,6 +128,7 @@ body {
     height: 100%;
     min-height: 40px;
     border-radius: 24px 0 0 24px;
+    font-family: var(--font-display), sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #ffffff;
@@ -147,6 +176,7 @@ body {
 
 .category-card h2 {
     color: #3e7252;
+    font-family: var(--font-display), sans-serif;
     font-size: 25px;
     padding: 18px;
     margin: 0;
@@ -216,20 +246,26 @@ body {
 
 @media (max-width: 600px) {
     .dashboard-header {
-        padding: 18px;
+        padding: 14px 16px;
+    }
+
+    .header-content {
+        gap: 12px;
     }
 
     .header-title h1 {
-        font-size: 25px;
+        font-size: 26px;
+        line-height: 1.2;
     }
 
     .header-title p {
-        font-size: 15px;
+        margin-top: 3px;
+        font-size: 1.2rem;
     }
 
     .logo {
-        width: 55px;
-        height: 55px;
+        width: 72px;
+        height: 72px;
     }
 
     .guide-button {
@@ -264,5 +300,20 @@ body {
 
     .product-name {
         font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-title h1 {
+        font-size: 24px;
+    }
+
+    .header-title p {
+        font-size: 1.1rem;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
     }
 }
