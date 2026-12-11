@@ -39,15 +39,15 @@ const categories = {
 function updateStockCounts(products) {
 
     const goodCount = products.filter(product =>
-        product.StockStatus === StockStatus.GREEN
+        product.stockStatus === StockStatus.GREEN
     ).length;
 
     const lowCount = products.filter(product =>
-        product.StockStatus === StockStatus.YELLOW
+        product.stockStatus === StockStatus.YELLOW
     ).length;
 
     const criticalCount = products.filter(product =>
-        product.StockStatus === StockStatus.RED
+        product.stockStatus === StockStatus.RED
     ).length;
 
     document.getElementById("goodCount").textContent = goodCount;
@@ -83,7 +83,7 @@ function displayCategories(products) {
 
         const categoryProducts = products.filter(product =>
             keywords.some(keyword =>
-                product.Name.toLowerCase().includes(keyword)
+                product.name.toLowerCase().includes(keyword)
             )
         );
 
@@ -108,7 +108,7 @@ function displayCategories(products) {
 
             const name = document.createElement("span");
             name.className = "product-name";
-            name.textContent = product.Name;
+            name.textContent = product.name;
 
             const statusControl = document.createElement("div");
             statusControl.className = "status-control";
@@ -125,12 +125,12 @@ function displayCategories(products) {
                 button.type = "button";
                 button.setAttribute("aria-label", status.color);
 
-                if (product.StockStatus === status.value) {
+                if (product.stockStatus === status.value) {
                     button.classList.add("selected");
                 }
 
                 button.addEventListener("click", () => {
-                    product.StockStatus = status.value;
+                    product.stockStatus = status.value;
 
                     statusControl.querySelectorAll(".status-dot")
                         .forEach(dot => dot.classList.remove("selected"));
