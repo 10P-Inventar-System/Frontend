@@ -1,6 +1,5 @@
-import {OrderStatus, productsList, StockStatus} from "./db.js";
-
-const API_URL = "/api/products";
+import {getProducts, saveProduct} from "./api.js";
+import {OrderStatus, StockStatus} from "./db.js";
 
 const categoryContainer = document.getElementById("categoryContainer");
 
@@ -57,16 +56,10 @@ function updateStockCounts(products) {
 
 async function loadDashboard() {
     try {
-        const response = await fetch(API_URL);
+        const products = await getProducts();
 
-        if (!response.ok) {
-            throw new Error("Kunne ikke hente varer");
-        }
-
-        const products = await response.json();
-
+        updateStockCounts(products);
         displayCategories(products);
-
     } catch (error) {
         console.error("Fejl:", error);
 
@@ -116,9 +109,10 @@ function displayCategories(products) {
                 receivedButton.type = "button";
                 receivedButton.textContent = "Modtaget";
 
-                receivedButton.addEventListener("click", () => {
+                receivedButton.addEventListener("click", async () => {
                     product.orderStatus = OrderStatus.DELIVERED;
-                    displayCategories(products);
+                    await saveProduct(product);
+                    await loadDashboard();
                 });
 
                 row.append(name, receivedButton);
@@ -145,15 +139,10 @@ function displayCategories(products) {
                     button.classList.add("selected");
                 }
 
-                button.addEventListener("click", () => {
+                button.addEventListener("click", async () => {
                     product.stockStatus = status.value;
-
-                    statusControl.querySelectorAll(".status-dot")
-                        .forEach(dot => dot.classList.remove("selected"));
-
-                    button.classList.add("selected");
-
-                    updateStockCounts(products);
+                    await saveProduct(product);
+                    await loadDashboard();
                 });
 
                 statusControl.appendChild(button);
@@ -168,5 +157,4 @@ function displayCategories(products) {
     });
 }
 
-displayCategories(productsList);
-updateStockCounts(productsList);
+loadDashboard();
