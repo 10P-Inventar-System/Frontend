@@ -20,17 +20,17 @@ class Product {
 }
 
 const productsList = [
-    new Product("Sødmælk", OrderStatus.DELIVERED, StockStatus.GREEN),
-    new Product("Havremælk", OrderStatus.DELIVERED, StockStatus.GREEN),
+    new Product("Sødmælk", OrderStatus.DELIVERED, StockStatus.RED),
+    new Product("Havremælk", OrderStatus.DELIVERED, StockStatus.YELLOW),
     new Product("Espresso bønner", OrderStatus.DELIVERED, StockStatus.GREEN),
     new Product("Filter bønner", OrderStatus.DELIVERED, StockStatus.YELLOW),
-    new Product("Vanilje sirup", OrderStatus.DELIVERED, StockStatus.GREEN),
+    new Product("Vanilje sirup", OrderStatus.DELIVERED, StockStatus.YELLOW),
     new Product("Karamel sirup", OrderStatus.DELIVERED, StockStatus.GREEN),
-    new Product("Lille kopper", OrderStatus.DELIVERED, StockStatus.GREEN),
+    new Product("Lille kopper", OrderStatus.PENDING, StockStatus.YELLOW),
     new Product("Mellem kopper", OrderStatus.DELIVERED, StockStatus.YELLOW),
     new Product("Store kopper", OrderStatus.DELIVERED, StockStatus.GREEN),
-    new Product("Plastik kopper", OrderStatus.DELIVERED, StockStatus.GREEN),
+    new Product("Plastik kopper", OrderStatus.PENDING, StockStatus.YELLOW),
     new Product("Rørsukker", OrderStatus.DELIVERED, StockStatus.GREEN),
-    new Product("Rørpinde", OrderStatus.DELIVERED, StockStatus.GREEN),
+    new Product("Rørpinde", OrderStatus.PENDING, StockStatus.RED),
     new Product("Sugerør", OrderStatus.DELIVERED, StockStatus.GREEN),
 ];
