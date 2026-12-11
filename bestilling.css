@@ -103,15 +103,18 @@ button:focus-visible {
 }
 
 .guide-button {
-    padding: 14px 35px;
-    border: 1px solid var(--green);
+    flex-shrink: 0;
+    padding: 13px 26px;
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background-color: transparent;
+    background-color: var(--cream);
     color: var(--green);
     text-decoration: none;
     font-family: var(--font-body), sans-serif;
     font-size: 16px;
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -431,8 +434,8 @@ button:focus-visible {
     }
 
     .guide-button {
-        padding: 10px;
-        font-size: 14px;
+        padding: 10px 16px;
+        font-size: 15px;
     }
 
     .category-grid {
