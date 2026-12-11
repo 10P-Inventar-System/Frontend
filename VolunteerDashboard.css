@@ -75,6 +75,29 @@ body {
     line-height: 1.2;
 }
 
+.guide-button {
+    flex-shrink: 0;
+    padding: 13px 26px;
+    border: 1px solid #e7e0d4;
+    border-radius: 999px;
+    background-color: #f8f3ea;
+    color: #3e7252;
+    text-decoration: none;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.guide-button:hover {
+    background-color: #3e7252;
+    border-color: #3e7252;
+    color: #f8f3ea;
+}
+
 .guide-container {
     display: flex;
     justify-content: center;
@@ -129,7 +152,7 @@ body {
     min-height: 40px;
     border-radius: 24px 0 0 24px;
     font-family: var(--font-display), sans-serif;
-    font-size: 17px;
+    font-size: 1.15rem;
     font-weight: 700;
     color: #ffffff;
 }
@@ -177,7 +200,7 @@ body {
 .category-card h2 {
     color: #3e7252;
     font-family: var(--font-display), sans-serif;
-    font-size: 25px;
+    font-size: 1.45rem;
     padding: 18px;
     margin: 0;
     border-bottom: 1px solid #e5e1d9;
@@ -196,8 +219,15 @@ body {
     border-bottom: none;
 }
 
+.product-row .guide-button {
+    padding: 9px 13px;
+    font-family: var(--font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
 .product-name {
-    font-size: 20px;
+    font-size: 1.05rem;
 }
 
 .status-control {
@@ -269,8 +299,8 @@ body {
     }
 
     .guide-button {
-        padding: 10px;
-        font-size: 14px;
+        padding: 10px 16px;
+        font-size: 15px;
     }
 
     .category-grid {
