@@ -1,5 +1,5 @@
 import {getProducts, saveProduct} from "./api.js";
-import {OrderStatus, StockStatus} from "./db.js";
+import {OrderStatus, StockStatus} from "./statuses.js";
 
 const categoryContainer = document.getElementById("categoryContainer");
 
