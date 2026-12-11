@@ -6,18 +6,16 @@ export const StockStatus = {
     RED: "Critical",
 };
 
-const OrderStatus = {
-    PENDING: "Pending",
-    DELIVERED: "Delivered",
+export const OrderStatus = {
+    PENDING: "PENDING",
+    DELIVERED: "DELIVERED",
 };
-
-
 
 class Product {
     constructor(name, orderStatus, stockStatus) {
-        this.Name = name;
-        this.OrderStatus = orderStatus;
-        this.StockStatus = stockStatus;
+        this.name = name;
+        this.orderStatus = orderStatus;
+        this.stockStatus = stockStatus;
     }
 }
 
