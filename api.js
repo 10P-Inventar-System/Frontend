@@ -1,7 +1,6 @@
 const API_URL = "http://localhost:8080/product";
 
 
-
 export async function getProducts() {
 
     const response = await fetch(`${API_URL}/all`);
@@ -27,5 +26,19 @@ export async function saveProduct(product) {
         throw new Error(`Could not save product (${response.status})`);
     }
 
-    return await response.json();
+    return response.json();
+}
+
+export async function receiveProduct(name) {
+    const response = await fetch(
+        `${API_URL}/receive/${encodeURIComponent(name)}`,
+        {
+            method: "POST"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Could not receive product (${response.status})`);
+    }
+    return response.json();
 }
