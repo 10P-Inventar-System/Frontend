@@ -1,4 +1,4 @@
-import {getProducts, saveProduct} from "./api.js";
+import { getProducts, saveProduct, receiveProduct } from "./api.js";
 import {OrderStatus, StockStatus} from "./statuses.js";
 
 const categoryContainer = document.getElementById("categoryContainer");
@@ -110,9 +110,13 @@ function displayCategories(products) {
                 receivedButton.textContent = "Modtaget";
 
                 receivedButton.addEventListener("click", async () => {
-                    product.orderStatus = OrderStatus.DELIVERED;
-                    await saveProduct(product);
-                    await loadDashboard();
+                    try {
+                        await receiveProduct(product.name);
+                        await loadDashboard();
+                    } catch (error) {
+                        console.error("Kunne ikke registrere modtagelse:", error);
+                        alert("Kunne ikke registere modtagelse");
+                    }
                 });
 
                 row.append(name, receivedButton);
