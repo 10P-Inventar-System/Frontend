@@ -5,8 +5,8 @@ const categoryContainer = document.getElementById("categoryContainer");
 
 const categories = {
     "Bønner": [
-        "espresso bønner",
-        "filter bønner"
+        "espressobønner",
+        "filterbønner"
     ],
 
     "Mejeriprodukter": [
@@ -20,17 +20,17 @@ const categories = {
     ],
 
     "Emballage": [
-        "små kopper",
-        "mellem kopper",
-        "store kopper",
-        "plastik kopper",
-        "store åg",
+        "lille papkop",
+        "mellem papkop",
+        "stor papkop",
+        "plastkop",
+        "store låg",
         "mellem låg",
-        "plastik låg"],
+        "plastlåg"],
 
     "Tørvarer": [
         "rørsukker",
-        "røre pinde",
+        "rørepinde",
         "sugerør"]
 
 };
