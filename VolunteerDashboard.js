@@ -1,4 +1,4 @@
-import { getProducts, saveProduct, receiveProduct } from "./api.js";
+import { getProducts, saveProduct, receiveProduct, setupCalculateButton } from "./api.js";
 import {OrderStatus, StockStatus} from "./statuses.js";
 
 const categoryContainer = document.getElementById("categoryContainer");
@@ -162,3 +162,5 @@ function displayCategories(products) {
 }
 
 loadDashboard();
+
+setupCalculateButton(loadDashboard);

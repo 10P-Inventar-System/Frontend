@@ -1,4 +1,4 @@
-import {getProducts, saveProduct} from "./api.js";
+import {getProducts, saveProduct, setupCalculateButton} from "./api.js";
 import {OrderStatus, StockStatus} from "./statuses.js";
 
 const orderedList = document.getElementById("orderedList");
@@ -17,6 +17,10 @@ function renderProducts(products) {
 
     renderList(criticalList, delivered.filter(product =>
         product.stockStatus === StockStatus.RED));
+}
+
+async function refreshProducts() {
+    renderProducts(await getProducts());
 }
 
 function renderList(list, items) {
@@ -68,7 +72,7 @@ function createStatusButton(product, color, status) {
     button.addEventListener("click", async () => {
         product.stockStatus = status;
         await saveProduct(product);
-        renderProducts(await getProducts());
+        await refreshProducts();
     });
 
     return button;
@@ -83,10 +87,12 @@ function createOrderButton(product, orderStatus, label) {
     button.addEventListener("click", async () => {
         product.orderStatus = orderStatus;
         await saveProduct(product);
-        renderProducts(await getProducts());
+        await refreshProducts();
     });
 
     return button;
 }
 
-getProducts().then(renderProducts);
+refreshProducts();
+
+setupCalculateButton(refreshProducts);
