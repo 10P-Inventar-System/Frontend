@@ -115,6 +115,7 @@ button:focus-visible {
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+    cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -122,6 +123,16 @@ button:focus-visible {
     background-color: var(--green);
     border-color: var(--green);
     color: var(--cream);
+}
+
+.header-content a.guide-button {
+    min-width: 8.5em;
+    text-align: center;
+}
+
+button.guide-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .dashboard-container {
